@@ -1,0 +1,129 @@
+{
+    "reload_style_on_change": true,
+    "layer": "top",
+    "position": "top",
+    "height": 38,
+    "margin-top": 8,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 4,
+
+    "modules-left": [
+        "hyprland/workspaces",
+        "custom/prev",
+        "custom/shuffle"
+    ],
+
+    "modules-center": [
+        "custom/cava",
+        "clock",
+        "custom/music"
+    ],
+
+    "modules-right": [
+        "network",
+        "pulseaudio",
+        "battery",
+        "custom/repeat",
+        "custom/next",
+        "custom/power"
+    ],
+
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format": "{icon}",
+        "format-icons": {
+            "default": "",
+            "active": "",
+            "urgent": ""
+        }
+    },
+
+    "clock": {
+        "format": "  {:%H:%M}",
+        "format-alt": "  {:%A, %B %d}",
+        "tooltip": false
+    },
+
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰝟",
+        "format-icons": {
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "pavucontrol",
+        "tooltip": false
+    },
+
+    "network": {
+        "format-wifi": "  {essid}",
+        "format-ethernet": "󰈀  wired",
+        "format-disconnected": "󰖪",
+        "on-click": "networkmanager_dmenu",
+        "tooltip-format": "{ifname} via {gwaddr}"
+    },
+
+    "custom/music": {
+        "exec": "~/.config/waybar/scripts/music.sh",
+        "interval": 1,
+        "on-click": "playerctl play-pause",
+        "tooltip": false
+    },
+
+    "custom/prev": {
+        "format": "󰒮",
+        "on-click": "playerctl previous",
+        "tooltip": false
+    },
+
+    "custom/shuffle": {
+        "format": "󰒟",
+        "on-click": "bash -c 'mpc random | grep -q \"random: on\" && mpc random off || mpc random on'",
+        "tooltip": false
+    },
+
+    "custom/repeat": {
+        "format": "󰑖",
+        "on-click": "bash -c 'mpc repeat | grep -q \"repeat: on\" && mpc repeat off || mpc repeat on'",
+        "tooltip": false
+    },
+
+    "custom/next": {
+        "format": "󰒭",
+        "on-click": "playerctl next",
+        "tooltip": false
+    },
+
+    "custom/cava": {
+    "exec": "~/.config/waybar/scripts/cava.sh",
+    "return-type": "json",
+    "restart-interval": 1,
+    "format": "{}"
+},
+
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}  {capacity}%",
+        "format-charging": "󱐋 {capacity}%",
+        "format-plugged": "  {capacity}%",
+        "format-icons": [
+            "󰂎",
+            "󰁺",
+            "󰁼",
+            "󰁾",
+            "󰂀",
+            "󰂂",
+            "󰁹"
+        ]
+    },
+
+    "custom/power": {
+        "format": "",
+        "on-click": "~/.config/hypr/scripts/powermenu.sh",
+        "tooltip": false
+    }
+}

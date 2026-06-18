@@ -1,0 +1,134 @@
+/* Import dynamic pywal color values natively */
+@import url("../../.cache/wal/colors-waybar.css");
+
+/* Reset global font layouts */
+* {
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans Regular", sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    border: none;
+    border-radius: 0;
+}
+
+/* Master bar structural definition */
+window#waybar {
+    background-color: transparent; /* Allows Hyprland layers to control the background blur */
+    color: @foreground;
+}
+
+/* Floating Module Capsules styling */
+.modules-left,
+.modules-center,
+.modules-right {
+    background-color: rgba(20, 20, 25, 0.45); /* Frosty translucent foundation */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 2px 12px;
+}
+
+/* --- Workspaces Module --- */
+#workspaces button {
+    padding: 0 6px;
+    color: rgba(255, 255, 255, 0.4);
+    transition: all 0.2s ease-in-out;
+}
+
+#workspaces button.active {
+    color: @color2; /* Changes automatically to match your wallpaper accents */
+}
+
+#workspaces button.urgent {
+    color: #ff5555;
+}
+
+#workspaces button:hover {
+    color: @color4;
+    background: transparent;
+}
+
+/* --- Global Functional Modules Customization --- */
+#clock,
+#network,
+#pulseaudio,
+#battery {
+    padding: 0 10px;
+    color: @foreground;
+}
+
+/* Color accents tied directly to the wallpaper palette */
+#clock {
+    color: @color3;
+}
+
+#pulseaudio {
+    color: @color4;
+}
+
+#network {
+    color: @color5;
+}
+
+/* Dynamic Alert changes for battery depletion */
+#battery.warning {
+    color: #ffb86c;
+}
+
+#battery.critical:not(.charging) {
+    color: #ff5555;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink {
+    to {
+        color: rgba(255, 255, 255, 0.2);
+    }
+}
+/* Make sure custom/power matches the global style sheets */
+#custom-power {
+    padding-left: 10px;
+    padding-right: 4px;
+    color: #ff5555; /* Distinct clean red indicator token */
+}
+#custom-music {
+    background-color: rgba(30, 30, 46, 0.75); /* Clean, translucent dark base */
+    color: #a6e3a1;                            /* Classic Spotify-esque soft green accent */
+    border-radius: 8px;
+    padding: 0px 12px;
+    margin: 4px 6px;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+}
+
+#custom-music:hover {
+    background-color: #a6e3a1;                 /* Inverts colors when hovered */
+    color: #11111b;
+}
+#custom-prev,
+#custom-shuffle,
+#custom-music,
+#custom-repeat,
+#custom-next {
+    border-radius: 12px;
+    padding: 0 12px;
+    margin: 0 2px;
+    transition: all 0.2s ease;
+}
+
+#custom-prev:hover,
+#custom-shuffle:hover,
+#custom-repeat:hover,
+#custom-next:hover,
+#custom-music:hover {
+    background: alpha(@foreground, 0.15);
+}
+
+#custom-music {
+    min-width: 320px;
+}
+#custom-cava {
+
+    font-family: monospace;}
